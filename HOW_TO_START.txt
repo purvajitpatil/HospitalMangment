@@ -1,0 +1,66 @@
+================================================================================
+              HOW TO START THE HOSPITAL MANAGEMENT SYSTEM
+================================================================================
+
+EASIEST WAY:
+  Double-click: start.bat
+  OR
+  Run in PowerShell: .\start.bat
+
+This starts all 3 services automatically!
+
+================================================================================
+SERVICES THAT WILL START:
+================================================================================
+  1. AI Microservice  -> http://localhost:8000
+  2. Backend API      -> http://localhost:8080/api
+  3. Frontend UI      -> http://localhost:3000
+
+================================================================================
+MANUAL START (if batch file doesn't work):
+================================================================================
+
+Open 3 PowerShell windows:
+
+WINDOW 1 - AI Microservice:
+  cd ai-microservice
+  python main.py
+
+WINDOW 2 - Backend:
+  cd backend
+  mvn spring-boot:run
+
+WINDOW 3 - Frontend:
+  cd frontend
+  npm install
+  npm start
+
+================================================================================
+IMPORTANT: Java Configuration
+================================================================================
+If you see "JAVA_HOME is not defined correctly" error in Backend:
+
+Set JAVA_HOME in PowerShell (for that session):
+  $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.16.8-hotspot"
+
+OR run the backend with:
+  cd backend
+  mvn spring-boot:run
+
+If that doesn't work, find your Java installation:
+  where.exe java
+
+Then set JAVA_HOME to that path (without \bin)
+
+================================================================================
+LOGIN CREDENTIALS:
+================================================================================
+  Admin:  admin@hospital.com / admin123
+  Doctor: doctor@hospital.com / doctor123
+  Patient: patient@hospital.com / patient123
+
+================================================================================
+For more help, see: START_INSTRUCTIONS.md
+================================================================================
+
+

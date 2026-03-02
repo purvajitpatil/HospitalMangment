@@ -1,0 +1,44 @@
+================================================================================
+                    HOSPITAL MANAGEMENT SYSTEM
+                        LOCALHOST URLS
+================================================================================
+
+🌐 ACCESS YOUR APPLICATION:
+
+Frontend (Main UI):        http://localhost:3000
+Backend API:               http://localhost:8080/api
+AI Microservice:           http://localhost:8000
+
+================================================================================
+🔑 DEFAULT LOGIN CREDENTIALS:
+================================================================================
+
+Admin:   admin@hospital.com    /  admin123
+Doctor:  doctor@hospital.com   /  doctor123
+Patient: patient@hospital.com  /  patient123
+
+================================================================================
+📋 QUICK OPEN COMMANDS:
+================================================================================
+
+Open in Browser:
+  start http://localhost:3000
+
+Check if services are running:
+  curl http://localhost:3000
+  curl http://localhost:8080/api
+  curl http://localhost:8000
+
+================================================================================
+▶️ TO START ALL SERVICES:
+================================================================================
+
+Double-click: start.bat
+OR
+Run: .\start.bat
+
+================================================================================
+
+
+
+
