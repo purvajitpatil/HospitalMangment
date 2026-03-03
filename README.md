@@ -6,7 +6,7 @@ The platform centralizes patient information and operational data, integrating a
 
 ---
 
-## 🏥 Key Features & Modules
+##  Key Features & Modules
 
 1. **Patient Management Module:**
     - Registration, admission/discharge, and medical history tracking.
@@ -25,7 +25,7 @@ The platform centralizes patient information and operational data, integrating a
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 - **Backend**: Spring Boot 3.1.5, Spring Security, Spring Data JPA
 - **Frontend**: React 18, Bootstrap 5, Axios
@@ -33,7 +33,7 @@ The platform centralizes patient information and operational data, integrating a
 - **AI Service**: Python FastAPI, Hugging Face Transformers
 - **Authentication**: JWT tokens
 
-## 📋 Prerequisites
+##  Prerequisites
 
 - Java 17 or higher
 - Node.js 16 or higher
@@ -41,7 +41,7 @@ The platform centralizes patient information and operational data, integrating a
 - Python 3.8+
 - Maven 3.6+
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Database Setup
 ```sql
@@ -75,13 +75,13 @@ uvicorn main:app --reload --port 8000
 ```
 AI Service runs at: http://localhost:8000
 
-## 🔐 Default Login Credentials
+##  Default Login Credentials
 
 **Admin**: admin@hospital.com / admin123
 **Doctor**: doctor@hospital.com / doctor123
 **Patient**: patient@hospital.com / patient123
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 hospital-management-system/
@@ -90,15 +90,3 @@ hospital-management-system/
 ├── ai-microservice/         # Python FastAPI AI services
 ├── database/                # SQL scripts
 ```
-
-## 📸 Screenshots
-
-[Add screenshots of the application here]
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
