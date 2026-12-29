@@ -1,92 +1,61 @@
-# Hospital Management System with AI
+# Hospital Management System
 
-A comprehensive, intelligent, and secure platform for hospital management. This system automates hospital workflows and enhances quality of care with AI-powered modules, data security, and real-time analytics, supporting patients, doctors, administrators, and staff.
+**Appointments, medical records and billing for patients, doctors and administrators**, with a small Python service that summarizes reports.
 
-The platform centralizes patient information and operational data, integrating automation, transparency, and efficient communication across departments: reception, pharmacy, laboratory, and billing. The AI modules reduce manual errors, enable predictive analytics, and optimize hospital resource management while keeping patient data confidential and secure.
+`Java 17` `Spring Boot 3` `Spring Security` `MySQL` `React 18` `Python` `FastAPI`
 
----
+## What it does
 
-##  Key Features & Modules
+- **Login** with JWT and bcrypt, and three roles: admin, doctor, patient.
+- **Appointments, medical records, bills and users:** create, read, update and delete through a REST API.
+- **Report summaries** with a pretrained Hugging Face model (`facebook/bart-large-cnn`), or by picking key sentences if the model cannot be loaded.
+- **Help chat** that answers common questions by keyword.
+- **Appointment suggestions** ranked by urgency and date.
 
-1. **Patient Management Module:**
-    - Registration, admission/discharge, and medical history tracking.
-2. **Doctor & Staff Management:**
-    - Intelligent dashboard for doctor schedules, staff allocation, and communication.
-    - *Fig 1.1 – Staff Dashboard (insert image here)*
-3. **AI-Based Diagnosis Support:**
-    - Machine learning models to analyze patient symptoms and reports, providing suggested diagnoses.
-    - *Fig 1.2 – AI Diagnosis Module (insert image here)*
-4. **Pharmacy & Inventory Control:**
-    - Automated medicine stock, expiry tracking, and real-time inventory alerts.
-5. **Automated Reporting:**
-    - AI-assisted performance and operational reports for better decision-making.
-6. **Data Security:**
-    - End-to-end patient data encryption and role-based access control.
+## How it works
 
----
+```mermaid
+flowchart LR
+  U[React, :3000] -->|JWT| B[Spring Boot, :8080/api]
+  U --> A[FastAPI, :8000]
+  B --> D[(MySQL)]
+  A --> H[BART summarizer]
+```
 
-##  Technology Stack
+## Run it
 
-- **Backend**: Spring Boot 3.1.5, Spring Security, Spring Data JPA
-- **Frontend**: React 18, Bootstrap 5, Axios
-- **Database**: MySQL 8.0
-- **AI Service**: Python FastAPI, Hugging Face Transformers
-- **Authentication**: JWT tokens
+You need Java 17, Maven, Node.js 16 or later, Python 3.8 or later, and MySQL 8.
 
-##  Prerequisites
-
-- Java 17 or higher
-- Node.js 16 or higher
-- MySQL 8.0
-- Python 3.8+
-- Maven 3.6+
-
-##  Quick Start
-
-### 1. Database Setup
 ```sql
 CREATE DATABASE hms_db;
 CREATE USER 'hms_user'@'localhost' IDENTIFIED BY 'hms_password';
 GRANT ALL PRIVILEGES ON hms_db.* TO 'hms_user'@'localhost';
-FLUSH PRIVILEGES;
 ```
 
-### 2. Backend (Spring Boot)
 ```bash
-cd backend
-mvn clean install
-mvn spring-boot:run
+cd backend && mvn spring-boot:run                      # http://localhost:8080/api
+
+cd frontend && npm install && npm start                # http://localhost:3000
+
+cd ai-microservice && pip install -r requirements.txt
+uvicorn main:app --reload --port 8000                  # downloads the model on first start
 ```
-Backend runs at: http://localhost:8080
 
-### 3. Frontend (React)
-```bash
-cd frontend
-npm install
-npm start
-```
-Frontend runs at: http://localhost:3000
+Create an account on the registration page. The backend creates the tables. `database/seed_data.sql` adds optional sample data; its accounts all use the password `password`.
 
-### 4. AI Microservice (Python)
-```bash
-cd ai-microservice
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
-AI Service runs at: http://localhost:8000
-
-##  Default Login Credentials
-
-**Admin**: admin@hospital.com / admin123
-**Doctor**: doctor@hospital.com / doctor123
-**Patient**: patient@hospital.com / patient123
-
-##  Project Structure
+## Project structure
 
 ```
-hospital-management-system/
-├── backend/                 # Spring Boot application
-├── frontend/                # React application
-├── ai-microservice/         # Python FastAPI AI services
-├── database/                # SQL scripts
+backend/          Spring Boot API: controllers, services, repositories, security
+frontend/         React app
+ai-microservice/  summaries, help chat, appointment suggestions
+database/         schema and sample data
 ```
+
+## Limits
+
+- A student project, not for real patient data.
+- The chat and the appointment suggestions follow fixed rules, and the suggestions use a built-in list of doctors, not the database.
+- Role checks cover listing, creating and deleting users. Other endpoints only need a login.
+- The database password and JWT secret in `application.properties` are for local use only.
+- No automated tests yet.
