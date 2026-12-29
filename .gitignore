@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+target/
+build/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
