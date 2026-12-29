@@ -3,10 +3,15 @@ package com.hospital.security;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
+import java.security.Key;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +24,15 @@ public class JwtTokenHelper {
 
     @Value("${jwt.secret}")
     private String secret;
+
+    /** HS512 needs a 512-bit key, so the configured secret is hashed to that length. */
+    private Key signingKey() {
+        try {
+            return Keys.hmacShaKeyFor(MessageDigest.getInstance("SHA-512").digest(secret.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
     public String getUsernameFromToken(String token) {
         return getClaimFromToken(token, Claims::getSubject);
@@ -34,7 +48,7 @@ public class JwtTokenHelper {
     }
 
     private Claims getAllClaimsFromToken(String token) {
-        return Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody();
+        return Jwts.parserBuilder().setSigningKey(signingKey()).build().parseClaimsJws(token).getBody();
     }
 
     private Boolean isTokenExpired(String token) {
@@ -44,6 +58,9 @@ public class JwtTokenHelper {
 
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
+        // The front end reads the role to decide which pages to show.
+        userDetails.getAuthorities().stream().findFirst()
+                .ifPresent(a -> claims.put("role", a.getAuthority().replaceFirst("^ROLE_", "")));
         return doGenerateToken(claims, userDetails.getUsername());
     }
 
@@ -53,7 +70,7 @@ public class JwtTokenHelper {
                 .setSubject(subject)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + JWT_TOKEN_VALIDITY * 1000))
-                .signWith(SignatureAlgorithm.HS512, secret)
+                .signWith(signingKey(), SignatureAlgorithm.HS512)
                 .compact();
     }
 

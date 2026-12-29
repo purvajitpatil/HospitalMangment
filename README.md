@@ -4,6 +4,20 @@
 
 `Java 17` `Spring Boot 3` `Spring Security` `MySQL` `React 18` `Python` `FastAPI`
 
+## Screenshots
+
+![Admin dashboard with links to appointments, records and bills](screenshots/dashboard.png)
+
+| Appointments | Medical records |
+|---|---|
+| ![Appointments](screenshots/appointments.png) | ![Medical records](screenshots/medical-records.png) |
+
+**Bills**
+
+![Bills](screenshots/bills.png)
+
+Screens use the demo accounts and records from `database/seed_data.sql`.
+
 ## What it does
 
 - **Login** with JWT and bcrypt, and three roles: admin, doctor, patient.
@@ -41,7 +55,7 @@ cd ai-microservice && pip install -r requirements.txt
 uvicorn main:app --reload --port 8000                  # downloads the model on first start
 ```
 
-Create an account on the registration page. The backend creates the tables. `database/seed_data.sql` adds optional sample data; its accounts all use the password `password`.
+Create an account on the registration page. The backend creates the tables. `database/seed_data.sql` adds optional sample data; for example `admin@hospital.com` with `admin123`, or `sarah.smith@hospital.com` with `doctor123`.
 
 ## Project structure
 

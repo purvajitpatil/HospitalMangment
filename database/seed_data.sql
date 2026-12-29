@@ -4,18 +4,18 @@ USE hms_db;
 -- Insert sample users (passwords are hashed version of the plaintext mentioned in comments)
 INSERT INTO users (first_name, last_name, email, password, phone_number, address, role) VALUES
 -- Admin user (password: admin123)
-('Admin', 'User', 'admin@hospital.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567890', '123 Admin St, City, State', 'ADMIN'),
+('Admin', 'User', 'admin@hospital.com', '$2a$10$bQVuwnaDAHxlRJjdIH.Elu8ZR2G7djPRqEipaxQN5J.4ZLFP0gClO', '+1234567890', '123 Admin St, City, State', 'ADMIN'),
 
 -- Doctor users (password: doctor123)
-('Dr. Sarah', 'Smith', 'sarah.smith@hospital.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567800', '456 Doctor Ave, City, State', 'DOCTOR'),
-('Dr. Michael', 'Johnson', 'michael.johnson@hospital.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567801', '789 Medical Blvd, City, State', 'DOCTOR'),
-('Dr. Emily', 'Davis', 'emily.davis@hospital.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567802', '321 Health St, City, State', 'DOCTOR'),
+('Sarah', 'Smith', 'sarah.smith@hospital.com', '$2a$10$xyv9e2QJifnDW1vNQz17SuWIgkPe6Io2fNMX0Ejc6KQmRL8zcHzw6', '+1234567800', '456 Doctor Ave, City, State', 'DOCTOR'),
+('Michael', 'Johnson', 'michael.johnson@hospital.com', '$2a$10$xyv9e2QJifnDW1vNQz17SuWIgkPe6Io2fNMX0Ejc6KQmRL8zcHzw6', '+1234567801', '789 Medical Blvd, City, State', 'DOCTOR'),
+('Emily', 'Davis', 'emily.davis@hospital.com', '$2a$10$xyv9e2QJifnDW1vNQz17SuWIgkPe6Io2fNMX0Ejc6KQmRL8zcHzw6', '+1234567802', '321 Health St, City, State', 'DOCTOR'),
 
 -- Patient users (password: patient123)
-('John', 'Doe', 'john.doe@email.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567890', '123 Main St, City, State', 'PATIENT'),
-('Jane', 'Wilson', 'jane.wilson@email.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567891', '456 Oak Ave, City, State', 'PATIENT'),
-('Mike', 'Brown', 'mike.brown@email.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567892', '789 Pine Rd, City, State', 'PATIENT'),
-('Demo', 'Patient', 'patient@hospital.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+1234567893', '999 Demo St, City, State', 'PATIENT');
+('John', 'Doe', 'john.doe@email.com', '$2a$10$LJt86ZQtG4BcLNdFagoAgefjn1RdD7TrR0ix0cspwWOYToDvzBV9y', '+1234567890', '123 Main St, City, State', 'PATIENT'),
+('Jane', 'Wilson', 'jane.wilson@email.com', '$2a$10$LJt86ZQtG4BcLNdFagoAgefjn1RdD7TrR0ix0cspwWOYToDvzBV9y', '+1234567891', '456 Oak Ave, City, State', 'PATIENT'),
+('Mike', 'Brown', 'mike.brown@email.com', '$2a$10$LJt86ZQtG4BcLNdFagoAgefjn1RdD7TrR0ix0cspwWOYToDvzBV9y', '+1234567892', '789 Pine Rd, City, State', 'PATIENT'),
+('Demo', 'Patient', 'patient@hospital.com', '$2a$10$LJt86ZQtG4BcLNdFagoAgefjn1RdD7TrR0ix0cspwWOYToDvzBV9y', '+1234567893', '999 Demo St, City, State', 'PATIENT');
 
 -- Insert doctors data
 INSERT INTO doctors (user_id, specialization, license_number, experience_years, qualification, department, status) VALUES

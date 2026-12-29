@@ -25,12 +25,10 @@ const Login = ({ onLogin }) => {
 
     try {
       const response = await authService.login(formData.email, formData.password);
-      onLogin({
-        email: response.username,
-        token: response.token
-      });
-    } catch (err) {
-      setError(err.message || 'Login failed. Please check your credentials.');
+      const currentUser = await authService.getCurrentUser();
+      onLogin({ ...currentUser, token: response.token });
+    } catch {
+      setError('Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }
@@ -95,7 +93,7 @@ const Login = ({ onLogin }) => {
                 <small className="text-muted">
                   <strong>Demo Accounts:</strong><br />
                   Admin: admin@hospital.com / admin123<br />
-                  Doctor: doctor@hospital.com / doctor123<br />
+                  Doctor: sarah.smith@hospital.com / doctor123<br />
                   Patient: patient@hospital.com / patient123
                 </small>
               </div>

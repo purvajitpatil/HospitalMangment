@@ -50,8 +50,8 @@ public class UserService {
         return userToDto(user);
     }
 
-    public List<UserDto> getAllUsers() {
-        List<User> users = userRepository.findAll();
+    public List<UserDto> getAllUsers(User.Role role) {
+        List<User> users = role == null ? userRepository.findAll() : userRepository.findByRole(role);
         return users.stream().map(this::userToDto).collect(Collectors.toList());
     }
 

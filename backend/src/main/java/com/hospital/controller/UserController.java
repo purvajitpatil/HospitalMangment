@@ -1,6 +1,7 @@
 package com.hospital.controller;
 
 import com.hospital.dto.UserDto;
+import com.hospital.model.User;
 import com.hospital.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -38,10 +39,10 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @GetMapping("/")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<UserDto>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
+    @GetMapping({"", "/"})
+    @PreAuthorize("hasRole('ADMIN') or #role?.name() == 'DOCTOR' or (hasRole('DOCTOR') and #role?.name() == 'PATIENT')")
+    public ResponseEntity<List<UserDto>> getAllUsers(@RequestParam(name = "role", required = false) User.Role role) {
+        return ResponseEntity.ok(userService.getAllUsers(role));
     }
 
     @GetMapping("/{userId}")
